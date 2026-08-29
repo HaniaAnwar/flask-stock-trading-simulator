@@ -1,0 +1,13 @@
+{% extends "layout.html" %}
+{% block main%}
+    <form method="POST" action="/sell">
+        <select name="symbol">
+            <option disabled selected value="">Symbol</option>
+            {%for row in symbols%}
+                <option>{{row.symbol}}</option>
+            {% endfor %}</select>
+
+        <br><br>
+        <input type="number" name="shares" placeholder="Shares"><br><br>
+        <button class="btn btn-primary" type="submit">Sell Stock</button>
+    </form>{%endblock%}

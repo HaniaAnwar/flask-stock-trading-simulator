@@ -1,0 +1,9 @@
+{% extends "layout.html" %}
+
+{% block main %}
+
+    <form method="POST" action="/quote" onsubmit="lookup()">
+        <input type="text" name="symbol" placeholder="Symbol">
+        <button class="btn btn-primary" type="submit">Get quote</button>
+    </form>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "layout.html" %}
+
+{% block main %}
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Transaction Type</th>
+                <th>Symbol</th>
+                <th>Shares</th>
+                <th>Price</th>
+                <th>Total</th>
+                <th>Timestamp</th>
+            </tr></thead>
+
+        <tbody>
+            {% for row in rows %}
+                <tr>
+                    <td>{{ "BUY" if row['shares'] > 0 else "SELL" }}</td>
+                    <td>{{ row['symbol'] }}</td>
+                    <td>{{ row['shares'] | abs }}</td>
+                    <td>{{ row['price'] | usd }}</td>
+                    <td>{{ ((row['shares'] |abs) * row['price']) | usd }}</td>
+                    <td>{{ row['timestamp'] }}</td>
+
+                </tr>{%endfor%}</tbody></table>
+
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+
+{% block main%}
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Symbol</th>
+                <th>Name</th>
+                <th>Shares</th>
+                <th>Price</th>
+                <th>Total</th></tr></thead>
+
+        <tbody>
+            <tr>{%for row in stocks%}
+                <td>{{row['symbol']}}</td>
+                <td>{{row['name']}}</td>
+                <td>{{row['shares']}}</td>
+                <td>{{row['price'] | usd}}</td>
+                <td>{{row['total'] | usd }}</td>
+
+                </tr>{%endfor%}</tbody>
+
+            <tfoot>
+                <tr>
+                    <th colspan="4">Total Cash</th>
+                    <th colspan="4">{{ cash | usd }}</th>
+                </tr>
+
+                <tr>
+                    <th colspan="4">Total</th>
+                    <th colspan="4">{{ current_cash | usd }}</th>
+                </tr>
+            </tfoot>
+
+
+        </table>{% endblock %}
