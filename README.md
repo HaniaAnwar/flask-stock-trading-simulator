@@ -16,7 +16,7 @@ A few screenshots of the finished Stock Trading application👇
 - ### Transaction History
 <img width="950" height="473" alt="image" src="https://github.com/user-attachments/assets/0daee7f5-c86f-42e3-997f-a6d0ef948636" />
 
-Note: This application is only restricted to a development server due to Cs50x's copyright issues.
+
 
 
 
